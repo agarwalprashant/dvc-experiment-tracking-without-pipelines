@@ -14,8 +14,8 @@ y = df['Placed']
 
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
 
-n_estimators = 100
-max_depth = 10
+n_estimators = 30
+max_depth = 1
 
 rf = RandomForestClassifier(n_estimators=n_estimators, max_depth=max_depth)
 
@@ -28,10 +28,9 @@ with Live(save_dvc_exp=True) as live:
     live.log_param('n_estimators', n_estimators)
     live.log_param('max_depth', max_depth)
 
-    live.log('accuracy', accuracy_score(y_test, y_pred))
-    live.log('precision', precision_score(y_test, y_pred))
-    live.log('recall', recall_score(y_test, y_pred))
-    live.log('f1_score', f1_score(y_test, y_pred))
+    live.log_metric('accuracy', accuracy_score(y_test, y_pred))
+    live.log_metric('precision', precision_score(y_test, y_pred))
+    live.log_metric('recall', recall_score(y_test, y_pred))
+    live.log_metric('f1_score', f1_score(y_test, y_pred))
 
-    
 
